@@ -36,7 +36,7 @@ const formattedDuration = `${yearsFormatted}${joiner}${monthsFormatted}`;
                 <time class="text-sm">{formattedDuration}</time>
             </div>
             {companyLogo &&
-                <Image class="float-left mr-3 mt-1" src={companyLogo.src} alt={companyLogo?.alt}} width="40" />
+                <Image class="float-left mr-3 mt-1" src={companyLogo.src} alt={companyLogo?.alt} width="40" />
             }
             <h2 class="text-xl">{title}&nbsp;{roleLabel}</h2>
             <Link href={experience.data.companyUrl} title={experience.data.companyName}>

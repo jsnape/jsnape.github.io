@@ -43,6 +43,18 @@ for (const { path, description } of routes) {
     });
 }
 
+for (const { path, selector } of [
+    { path: '/cv', selector: 'img.float-left' },
+    { path: '/experience', selector: 'img.timeline-middle' },
+]) {
+    test(`${path} renders company logos`, async ({ page }) => {
+        await page.goto(path);
+        const logo = page.locator(selector).first();
+        await expect(logo).toHaveAttribute('src', /.+/);
+        await expect(logo).toHaveAttribute('alt', '');
+    });
+}
+
 test('robots.txt blocks AI crawlers', async ({ page }) => {
     const response = await page.goto('/robots.txt');
     const body = await response!.text();
